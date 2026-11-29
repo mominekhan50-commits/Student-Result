@@ -1,0 +1,6 @@
+{
+  "name": "স্টুডেন্ট রেজাল্ট (Student Result)",
+  "description": "Smart offline-first and online academic result lookup, automated grading workspace for teachers, printable marksheets, and previous-exam comparative advisory system for schools and colleges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

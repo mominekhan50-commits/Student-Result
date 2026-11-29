@@ -1,0 +1,1137 @@
+{
+  "institution": {
+    "isCustomized": false,
+    "nameBn": "আপনার শিক্ষা প্রতিষ্ঠানের নাম সেট করুন",
+    "nameEn": "Set Your School / College Name",
+    "eiin": "000000",
+    "addressBn": "প্রতিষ্ঠানের ঠিকানা (সেটিংস থেকে পরিবর্তন করুন)",
+    "addressEn": "Institution Address (Editable in Settings)",
+    "session": "2026",
+    "principalTitleBn": "অধ্যক্ষ / প্রধান শিক্ষক",
+    "principalTitleEn": "Principal / Headmaster",
+    "gradingPreset": "bd_gpa_5",
+    "useOptionalSubjectBonus": true,
+    "enforceComponentPass": false,
+    "smsSettings": {
+      "autoSendOnPublish": true,
+      "includeComparisonNote": true
+    },
+    "activePlanId": "plan_standard",
+    "activePlanName": "স্ট্যান্ডার্ড স্কুল প্যাকেজ",
+    "licenseStatus": "trial"
+  },
+  "platform": {
+    "platformBrandBn": "স্টুডেন্ট রেজাল্ট",
+    "platformBrandEn": "Student Result",
+    "supportPhone": "+8801700-000000",
+    "plans": [
+      {
+        "id": "plan_starter",
+        "nameBn": "স্টার্টার প্যাকেজ",
+        "nameEn": "Starter Plan",
+        "billingCycle": "monthly",
+        "priceBdt": 990,
+        "maxStudents": 300,
+        "featuresBn": [
+          "সর্বোচ্চ ৩০০ শিক্ষার্থী ও ২ জন বিষয় শিক্ষক",
+          "রোল ও রেজিঃ দিয়ে ফলাফল ও প্রিন্টযোগ্য মার্কশিট",
+          "পূর্বের পরীক্ষার তুলনামূলক পরামর্শ",
+          "অফলাইন PWA + অনলাইন সিঙ্ক"
+        ],
+        "featuresEn": [
+          "Up to 300 students & 2 subject teachers",
+          "Roll/Reg lookup & printable A4 transcripts",
+          "Previous-exam comparison & advisory",
+          "Offline PWA + online sync"
+        ]
+      },
+      {
+        "id": "plan_standard",
+        "nameBn": "স্ট্যান্ডার্ড স্কুল ও কলেজ",
+        "nameEn": "Standard School & College",
+        "billingCycle": "yearly",
+        "priceBdt": 4990,
+        "maxStudents": 1500,
+        "highlighted": true,
+        "featuresBn": [
+          "সর্বোচ্চ ১,৫০০ শিক্ষার্থী ও আনলিমিটেড শিক্ষক অ্যাকাউন্ট",
+          "স্কুলের নিজস্ব নাম, EIIN ও গ্রেডিং স্কেল (GPA 5.0 / CGPA 4.0)",
+          "ফলাফল প্রকাশে অভিভাবককে স্বয়ংক্রিয় SMS গেটওয়ে",
+          "বাল্ক CSV ইমপোর্ট ও মেধাতালিকা বিশ্লেষণ"
+        ],
+        "featuresEn": [
+          "Up to 1,500 students & unlimited subject teachers",
+          "Full white-label school name, EIIN & GPA/CGPA scale",
+          "Automated guardian SMS alerts on publish",
+          "Bulk CSV import & merit analytics"
+        ]
+      },
+      {
+        "id": "plan_lifetime",
+        "nameBn": "লাইফটাইম প্রাইভেট লাইসেন্স",
+        "nameEn": "Lifetime Dedicated License",
+        "billingCycle": "lifetime",
+        "priceBdt": 14500,
+        "maxStudents": 10000,
+        "featuresBn": [
+          "এককালীন পেমেন্ট — আজীবন নিজস্ব সার্ভারে ব্যবহার",
+          "অফলাইন কম্পিউটার (Python Flask + SQLite) ও অনলাইন ভার্সন",
+          "অ্যাডমিন ও সকল শিক্ষকের পূর্ণ নিয়ন্ত্রণ প্যানেল",
+          "সম্পূর্ণ ডাটাবেস ব্যাকআপ ও প্রিন্টিং সাপোর্ট"
+        ],
+        "featuresEn": [
+          "One-time payment — lifetime self-hosted license",
+          "Includes Python offline desktop & cloud edition",
+          "Full Headmaster + multi-teacher role permissions",
+          "Complete database backup & priority support"
+        ]
+      }
+    ],
+    "paymentMethods": [
+      {
+        "id": "bkash",
+        "labelBn": "বিকাশ (bKash)",
+        "labelEn": "bKash",
+        "accountNumber": "01700-000001",
+        "accountTypeBn": "মার্চেন্ট / সেন্ড মানি",
+        "accountTypeEn": "Merchant / Send Money",
+        "enabled": true
+      },
+      {
+        "id": "nagad",
+        "labelBn": "নগদ (Nagad)",
+        "labelEn": "Nagad",
+        "accountNumber": "01800-000002",
+        "accountTypeBn": "পার্সোনাল / সেন্ড মানি",
+        "accountTypeEn": "Personal / Send Money",
+        "enabled": true
+      },
+      {
+        "id": "rocket",
+        "labelBn": "রকেট (Rocket)",
+        "labelEn": "Rocket",
+        "accountNumber": "01900-000003-4",
+        "accountTypeBn": "পার্সোনাল",
+        "accountTypeEn": "Personal",
+        "enabled": true
+      },
+      {
+        "id": "bank",
+        "labelBn": "ব্যাংক ট্রান্সফার",
+        "labelEn": "Bank Transfer",
+        "accountNumber": "AC: 1204-558899-001 (Islami / City Bank)",
+        "accountTypeBn": "কারেন্ট অ্যাকাউন্ট",
+        "accountTypeEn": "Current Account",
+        "enabled": true
+      }
+    ],
+    "orders": [
+      {
+        "id": "ord_sample_1",
+        "schoolNameBn": "নবীনগর পাইলট উচ্চ বিদ্যালয়",
+        "schoolNameEn": "Nabinagar Pilot High School",
+        "eiin": "104321",
+        "contactPhone": "+8801712345678",
+        "planId": "plan_standard",
+        "planName": "স্ট্যান্ডার্ড স্কুল ও কলেজ",
+        "amountBdt": 4990,
+        "paymentMethod": "bkash",
+        "senderNumber": "01712345678",
+        "transactionId": "BKS9X42M10",
+        "status": "approved",
+        "createdAt": "2026-11-18T09:30:00Z",
+        "reviewedAt": "2026-11-18T10:00:00Z"
+      }
+    ]
+  },
+  "teachers": [],
+  "classes": [
+    {
+      "id": "class_10_sci",
+      "nameBn": "দশম শ্রেণি (বিজ্ঞান)",
+      "nameEn": "Class 10 (Science)",
+      "subjects": [
+        {
+          "code": "101",
+          "nameBn": "বাংলা",
+          "nameEn": "Bangla",
+          "fullMarks": 100,
+          "writtenFull": 70,
+          "mcqFull": 30,
+          "practicalFull": 0
+        },
+        {
+          "code": "107",
+          "nameBn": "ইংরেজি",
+          "nameEn": "English",
+          "fullMarks": 100,
+          "writtenFull": 100,
+          "mcqFull": 0,
+          "practicalFull": 0
+        },
+        {
+          "code": "109",
+          "nameBn": "সাধারণ গণিত",
+          "nameEn": "Mathematics",
+          "fullMarks": 100,
+          "writtenFull": 70,
+          "mcqFull": 30,
+          "practicalFull": 0
+        },
+        {
+          "code": "136",
+          "nameBn": "পদার্থবিজ্ঞান",
+          "nameEn": "Physics",
+          "fullMarks": 100,
+          "writtenFull": 50,
+          "mcqFull": 25,
+          "practicalFull": 25
+        },
+        {
+          "code": "137",
+          "nameBn": "রসায়ন",
+          "nameEn": "Chemistry",
+          "fullMarks": 100,
+          "writtenFull": 50,
+          "mcqFull": 25,
+          "practicalFull": 25
+        },
+        {
+          "code": "154",
+          "nameBn": "তথ্য ও যোগাযোগ প্রযুক্তি",
+          "nameEn": "ICT",
+          "fullMarks": 50,
+          "writtenFull": 0,
+          "mcqFull": 25,
+          "practicalFull": 25
+        },
+        {
+          "code": "138",
+          "nameBn": "জীববিজ্ঞান (৪র্থ বিষয়)",
+          "nameEn": "Biology (Optional)",
+          "fullMarks": 100,
+          "writtenFull": 50,
+          "mcqFull": 25,
+          "practicalFull": 25,
+          "isOptional": true
+        }
+      ]
+    },
+    {
+      "id": "class_12_bus",
+      "nameBn": "দ্বাদশ শ্রেণি (ব্যবসায় শিক্ষা)",
+      "nameEn": "HSC Class 12 (Business)",
+      "subjects": [
+        {
+          "code": "101",
+          "nameBn": "বাংলা",
+          "nameEn": "Bangla",
+          "fullMarks": 100,
+          "writtenFull": 70,
+          "mcqFull": 30,
+          "practicalFull": 0
+        },
+        {
+          "code": "107",
+          "nameBn": "ইংরেজি",
+          "nameEn": "English",
+          "fullMarks": 100,
+          "writtenFull": 100,
+          "mcqFull": 0,
+          "practicalFull": 0
+        },
+        {
+          "code": "253",
+          "nameBn": "হিসাববিজ্ঞান",
+          "nameEn": "Accounting",
+          "fullMarks": 100,
+          "writtenFull": 70,
+          "mcqFull": 30,
+          "practicalFull": 0
+        },
+        {
+          "code": "277",
+          "nameBn": "ব্যবসায় সংগঠন ও ব্যবস্থাপনা",
+          "nameEn": "Management",
+          "fullMarks": 100,
+          "writtenFull": 70,
+          "mcqFull": 30,
+          "practicalFull": 0
+        },
+        {
+          "code": "292",
+          "nameBn": "ফিন্যান্স ও ব্যাংকিং",
+          "nameEn": "Finance & Banking",
+          "fullMarks": 100,
+          "writtenFull": 70,
+          "mcqFull": 30,
+          "practicalFull": 0
+        },
+        {
+          "code": "275",
+          "nameBn": "আইসিটি (৪র্থ বিষয়)",
+          "nameEn": "ICT (Optional)",
+          "fullMarks": 100,
+          "writtenFull": 50,
+          "mcqFull": 25,
+          "practicalFull": 25,
+          "isOptional": true
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "half_yearly_2026",
+      "nameBn": "অর্ধ-বার্ষিক পরীক্ষা ২০২৬",
+      "nameEn": "Half-Yearly Exam 2026",
+      "order": 1,
+      "publishedDate": "2026-06-25",
+      "isPublished": true
+    },
+    {
+      "id": "annual_2026",
+      "nameBn": "বার্ষিক / নির্বাচনী পরীক্ষা ২০২৬",
+      "nameEn": "Annual / Pre-Board Exam 2026",
+      "order": 2,
+      "publishedDate": "2026-11-20",
+      "isPublished": true
+    }
+  ],
+  "students": [
+    {
+      "id": "stu_101",
+      "roll": "101",
+      "regNo": "2026100101",
+      "nameBn": "তানভীর আহমেদ",
+      "nameEn": "Tanvir Ahmed",
+      "fatherNameBn": "মোঃ রফিকুল ইসলাম",
+      "fatherNameEn": "Md. Rafiqul Islam",
+      "motherNameBn": "সালমা বেগম",
+      "motherNameEn": "Salma Begum",
+      "guardianPhone": "+8801711000101",
+      "classId": "class_10_sci",
+      "groupBn": "বিজ্ঞান",
+      "groupEn": "Science",
+      "section": "A"
+    },
+    {
+      "id": "stu_102",
+      "roll": "102",
+      "regNo": "2026100102",
+      "nameBn": "নুসরাত জাহান মিম",
+      "nameEn": "Nusrat Jahan Mim",
+      "fatherNameBn": "আব্দুল করিম",
+      "fatherNameEn": "Abdul Karim",
+      "motherNameBn": "রেহানা পারভীন",
+      "motherNameEn": "Rehana Parvin",
+      "guardianPhone": "+8801711000102",
+      "classId": "class_10_sci",
+      "groupBn": "বিজ্ঞান",
+      "groupEn": "Science",
+      "section": "A"
+    },
+    {
+      "id": "stu_103",
+      "roll": "103",
+      "regNo": "2026100103",
+      "nameBn": "মেহেদী হাসান শুভ",
+      "nameEn": "Mehedi Hasan Shuvo",
+      "fatherNameBn": "মোঃ শাহজাহান মিয়া",
+      "fatherNameEn": "Md. Shahjahan Mia",
+      "motherNameBn": "মনোয়ারা বেগম",
+      "motherNameEn": "Monowara Begum",
+      "guardianPhone": "+8801711000103",
+      "classId": "class_10_sci",
+      "groupBn": "বিজ্ঞান",
+      "groupEn": "Science",
+      "section": "A"
+    },
+    {
+      "id": "stu_104",
+      "roll": "104",
+      "regNo": "2026100104",
+      "nameBn": "ফারহানা আক্তার",
+      "nameEn": "Farhana Akter",
+      "fatherNameBn": "মোঃ নুরুল হক",
+      "fatherNameEn": "Md. Nurul Haque",
+      "motherNameBn": "শিরিন আক্তার",
+      "motherNameEn": "Shirin Akter",
+      "guardianPhone": "+8801711000104",
+      "classId": "class_10_sci",
+      "groupBn": "বিজ্ঞান",
+      "groupEn": "Science",
+      "section": "A"
+    },
+    {
+      "id": "stu_105",
+      "roll": "105",
+      "regNo": "2026100105",
+      "nameBn": "আরিফুল ইসলাম",
+      "nameEn": "Ariful Islam",
+      "fatherNameBn": "কামাল উদ্দিন",
+      "fatherNameEn": "Kamal Uddin",
+      "motherNameBn": "ফাতেমা খাতুন",
+      "motherNameEn": "Fatema Khatun",
+      "guardianPhone": "+8801711000105",
+      "classId": "class_10_sci",
+      "groupBn": "বিজ্ঞান",
+      "groupEn": "Science",
+      "section": "A"
+    },
+    {
+      "id": "stu_201",
+      "roll": "201",
+      "regNo": "2026120201",
+      "nameBn": "সাদিয়া আফরিন",
+      "nameEn": "Sadia Afrin",
+      "fatherNameBn": "মাহমুদুল হাসান",
+      "fatherNameEn": "Mahmudul Hasan",
+      "motherNameBn": "নাজমা আক্তার",
+      "motherNameEn": "Nazma Akter",
+      "guardianPhone": "+8801811000201",
+      "classId": "class_12_bus",
+      "groupBn": "ব্যবসায় শিক্ষা",
+      "groupEn": "Business Studies",
+      "section": "B"
+    },
+    {
+      "id": "stu_202",
+      "roll": "202",
+      "regNo": "2026120202",
+      "nameBn": "রাকিবুল হাসান",
+      "nameEn": "Rakibul Hasan",
+      "fatherNameBn": "আবু বকর সিদ্দিক",
+      "fatherNameEn": "Abu Bakar Siddique",
+      "motherNameBn": "হালিমা বেগম",
+      "motherNameEn": "Halima Begum",
+      "guardianPhone": "+8801811000202",
+      "classId": "class_12_bus",
+      "groupBn": "ব্যবসায় শিক্ষা",
+      "groupEn": "Business Studies",
+      "section": "B"
+    }
+  ],
+  "examMarks": [
+    {
+      "studentId": "stu_101",
+      "examId": "half_yearly_2026",
+      "attendancePercent": 91,
+      "updatedAt": "2026-06-25T10:00:00Z",
+      "marks": {
+        "101": {
+          "written": 52,
+          "mcq": 22,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 78,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "109": {
+          "written": 54,
+          "mcq": 22,
+          "practical": 0,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "136": {
+          "written": 34,
+          "mcq": 18,
+          "practical": 20,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "137": {
+          "written": 35,
+          "mcq": 17,
+          "practical": 21,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "138": {
+          "written": 36,
+          "mcq": 18,
+          "practical": 22,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "154": {
+          "written": 0,
+          "mcq": 20,
+          "practical": 21,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_102",
+      "examId": "half_yearly_2026",
+      "attendancePercent": 96,
+      "updatedAt": "2026-06-25T10:00:00Z",
+      "marks": {
+        "101": {
+          "written": 58,
+          "mcq": 25,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 82,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "109": {
+          "written": 61,
+          "mcq": 27,
+          "practical": 0,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "136": {
+          "written": 42,
+          "mcq": 21,
+          "practical": 23,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "137": {
+          "written": 40,
+          "mcq": 20,
+          "practical": 22,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "138": {
+          "written": 41,
+          "mcq": 21,
+          "practical": 23,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "154": {
+          "written": 0,
+          "mcq": 22,
+          "practical": 23,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_103",
+      "examId": "half_yearly_2026",
+      "attendancePercent": 79,
+      "updatedAt": "2026-06-25T10:00:00Z",
+      "marks": {
+        "101": {
+          "written": 42,
+          "mcq": 19,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 64,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "109": {
+          "written": 38,
+          "mcq": 17,
+          "practical": 0,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "136": {
+          "written": 28,
+          "mcq": 15,
+          "practical": 19,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "137": {
+          "written": 24,
+          "mcq": 14,
+          "practical": 18,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "138": {
+          "written": 31,
+          "mcq": 16,
+          "practical": 20,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "154": {
+          "written": 0,
+          "mcq": 17,
+          "practical": 19,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_104",
+      "examId": "half_yearly_2026",
+      "attendancePercent": 88,
+      "updatedAt": "2026-06-25T10:00:00Z",
+      "marks": {
+        "101": {
+          "written": 49,
+          "mcq": 21,
+          "practical": 0
+        },
+        "107": {
+          "written": 71,
+          "mcq": 0,
+          "practical": 0
+        },
+        "109": {
+          "written": 48,
+          "mcq": 20,
+          "practical": 0
+        },
+        "136": {
+          "written": 36,
+          "mcq": 18,
+          "practical": 21
+        },
+        "137": {
+          "written": 33,
+          "mcq": 17,
+          "practical": 20
+        },
+        "138": {
+          "written": 35,
+          "mcq": 19,
+          "practical": 21
+        },
+        "154": {
+          "written": 0,
+          "mcq": 19,
+          "practical": 21
+        }
+      }
+    },
+    {
+      "studentId": "stu_105",
+      "examId": "half_yearly_2026",
+      "attendancePercent": 72,
+      "updatedAt": "2026-06-25T10:00:00Z",
+      "marks": {
+        "101": {
+          "written": 36,
+          "mcq": 16,
+          "practical": 0
+        },
+        "107": {
+          "written": 48,
+          "mcq": 0,
+          "practical": 0
+        },
+        "109": {
+          "written": 22,
+          "mcq": 12,
+          "practical": 0
+        },
+        "136": {
+          "written": 21,
+          "mcq": 12,
+          "practical": 16
+        },
+        "137": {
+          "written": 20,
+          "mcq": 11,
+          "practical": 16
+        },
+        "138": {
+          "written": 24,
+          "mcq": 13,
+          "practical": 17
+        },
+        "154": {
+          "written": 0,
+          "mcq": 15,
+          "practical": 17
+        }
+      }
+    },
+    {
+      "studentId": "stu_201",
+      "examId": "half_yearly_2026",
+      "attendancePercent": 93,
+      "updatedAt": "2026-06-25T10:00:00Z",
+      "marks": {
+        "101": {
+          "written": 55,
+          "mcq": 23,
+          "practical": 0
+        },
+        "107": {
+          "written": 74,
+          "mcq": 0,
+          "practical": 0
+        },
+        "253": {
+          "written": 56,
+          "mcq": 22,
+          "practical": 0
+        },
+        "275": {
+          "written": 39,
+          "mcq": 20,
+          "practical": 22
+        },
+        "277": {
+          "written": 52,
+          "mcq": 21,
+          "practical": 0
+        },
+        "292": {
+          "written": 49,
+          "mcq": 20,
+          "practical": 0
+        }
+      }
+    },
+    {
+      "studentId": "stu_202",
+      "examId": "half_yearly_2026",
+      "attendancePercent": 84,
+      "updatedAt": "2026-06-25T10:00:00Z",
+      "marks": {
+        "101": {
+          "written": 46,
+          "mcq": 20,
+          "practical": 0
+        },
+        "107": {
+          "written": 62,
+          "mcq": 0,
+          "practical": 0
+        },
+        "253": {
+          "written": 45,
+          "mcq": 18,
+          "practical": 0
+        },
+        "275": {
+          "written": 34,
+          "mcq": 17,
+          "practical": 20
+        },
+        "277": {
+          "written": 44,
+          "mcq": 19,
+          "practical": 0
+        },
+        "292": {
+          "written": 41,
+          "mcq": 17,
+          "practical": 0
+        }
+      }
+    },
+    {
+      "studentId": "stu_101",
+      "examId": "annual_2026",
+      "attendancePercent": 95,
+      "updatedAt": "2026-11-20T12:00:00Z",
+      "marks": {
+        "101": {
+          "written": 58,
+          "mcq": 24,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 64,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "109": {
+          "written": 56,
+          "mcq": 23,
+          "practical": 0,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "136": {
+          "written": 43,
+          "mcq": 21,
+          "practical": 23,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "137": {
+          "written": 39,
+          "mcq": 20,
+          "practical": 22,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "138": {
+          "written": 41,
+          "mcq": 21,
+          "practical": 23,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "154": {
+          "written": 0,
+          "mcq": 22,
+          "practical": 23,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_102",
+      "examId": "annual_2026",
+      "attendancePercent": 98,
+      "updatedAt": "2026-11-20T12:00:00Z",
+      "marks": {
+        "101": {
+          "written": 61,
+          "mcq": 26,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 86,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "109": {
+          "written": 65,
+          "mcq": 28,
+          "practical": 0,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "136": {
+          "written": 45,
+          "mcq": 23,
+          "practical": 24,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "137": {
+          "written": 43,
+          "mcq": 22,
+          "practical": 24,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "138": {
+          "written": 44,
+          "mcq": 22,
+          "practical": 24,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "154": {
+          "written": 0,
+          "mcq": 24,
+          "practical": 24,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_103",
+      "examId": "annual_2026",
+      "attendancePercent": 83,
+      "updatedAt": "2026-11-20T12:00:00Z",
+      "marks": {
+        "101": {
+          "written": 46,
+          "mcq": 20,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 57,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "109": {
+          "written": 45,
+          "mcq": 21,
+          "practical": 0,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "136": {
+          "written": 34,
+          "mcq": 17,
+          "practical": 20,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "137": {
+          "written": 30,
+          "mcq": 16,
+          "practical": 20,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "138": {
+          "written": 35,
+          "mcq": 17,
+          "practical": 21,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "154": {
+          "written": 0,
+          "mcq": 18,
+          "practical": 20,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_104",
+      "examId": "annual_2026",
+      "attendancePercent": 90,
+      "updatedAt": "2026-11-20T12:00:00Z",
+      "marks": {
+        "101": {
+          "written": 54,
+          "mcq": 23,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 76,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "109": {
+          "written": 56,
+          "mcq": 24,
+          "practical": 0,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "136": {
+          "written": 40,
+          "mcq": 19,
+          "practical": 22,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "137": {
+          "written": 38,
+          "mcq": 19,
+          "practical": 21,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "138": {
+          "written": 39,
+          "mcq": 20,
+          "practical": 22,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "154": {
+          "written": 0,
+          "mcq": 21,
+          "practical": 22,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_105",
+      "examId": "annual_2026",
+      "attendancePercent": 74,
+      "updatedAt": "2026-11-20T12:00:00Z",
+      "marks": {
+        "101": {
+          "written": 40,
+          "mcq": 18,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 44,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "109": {
+          "written": 18,
+          "mcq": 10,
+          "practical": 0,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "136": {
+          "written": 25,
+          "mcq": 14,
+          "practical": 17,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "137": {
+          "written": 22,
+          "mcq": 13,
+          "practical": 17,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "138": {
+          "written": 28,
+          "mcq": 15,
+          "practical": 19,
+          "updatedByName": "নাজমুল হক স্যার",
+          "updatedByRole": "teacher"
+        },
+        "154": {
+          "written": 0,
+          "mcq": 16,
+          "practical": 18,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_201",
+      "examId": "annual_2026",
+      "attendancePercent": 95,
+      "updatedAt": "2026-11-20T12:00:00Z",
+      "marks": {
+        "101": {
+          "written": 59,
+          "mcq": 25,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 81,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "253": {
+          "written": 61,
+          "mcq": 25,
+          "practical": 0,
+          "updatedByName": "ফারহানা ম্যাম",
+          "updatedByRole": "teacher"
+        },
+        "275": {
+          "written": 42,
+          "mcq": 22,
+          "practical": 24,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "277": {
+          "written": 55,
+          "mcq": 23,
+          "practical": 0,
+          "updatedByName": "ফারহানা ম্যাম",
+          "updatedByRole": "teacher"
+        },
+        "292": {
+          "written": 54,
+          "mcq": 23,
+          "practical": 0,
+          "updatedByName": "ফারহানা ম্যাম",
+          "updatedByRole": "teacher"
+        }
+      }
+    },
+    {
+      "studentId": "stu_202",
+      "examId": "annual_2026",
+      "attendancePercent": 86,
+      "updatedAt": "2026-11-20T12:00:00Z",
+      "marks": {
+        "101": {
+          "written": 50,
+          "mcq": 21,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "107": {
+          "written": 66,
+          "mcq": 0,
+          "practical": 0,
+          "updatedByName": "আব্দুর রহমান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "253": {
+          "written": 51,
+          "mcq": 20,
+          "practical": 0,
+          "updatedByName": "ফারহানা ম্যাম",
+          "updatedByRole": "teacher"
+        },
+        "275": {
+          "written": 38,
+          "mcq": 19,
+          "practical": 22,
+          "updatedByName": "কামরুল হাসান স্যার",
+          "updatedByRole": "teacher"
+        },
+        "277": {
+          "written": 48,
+          "mcq": 20,
+          "practical": 0,
+          "updatedByName": "ফারহানা ম্যাম",
+          "updatedByRole": "teacher"
+        },
+        "292": {
+          "written": 36,
+          "mcq": 15,
+          "practical": 0,
+          "updatedByName": "ফারহানা ম্যাম",
+          "updatedByRole": "teacher"
+        }
+      }
+    }
+  ],
+  "smsLogs": [],
+  "lastModified": "2026-11-20T12:00:00Z"
+}
