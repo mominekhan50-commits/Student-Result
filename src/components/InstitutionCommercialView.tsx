@@ -36,6 +36,7 @@ import { RoleAuthPanel } from './RoleAuthPanel';
 interface InstitutionCommercialViewProps {
   db: ResultDatabase;
   lang: Language;
+  initialPlanId?: string;
   mainAdminSession: AuthSessionUser | null;
   mainAdminToken: string | null;
   onMainAdminAuth: (token: string, user: AuthSessionUser) => void;
@@ -48,6 +49,7 @@ type CommercialTab = 'plans_payment' | 'school_settings' | 'owner_admin';
 export const InstitutionCommercialView: React.FC<InstitutionCommercialViewProps> = ({
   db,
   lang,
+  initialPlanId,
   mainAdminSession,
   mainAdminToken,
   onMainAdminAuth,
@@ -58,7 +60,7 @@ export const InstitutionCommercialView: React.FC<InstitutionCommercialViewProps>
   const isBn = lang === 'bn';
 
   const [subTab, setSubTab] = useState<CommercialTab>(
-    mainAdminSession && mainAdminToken ? 'owner_admin' : 'plans_payment'
+    mainAdminSession && mainAdminToken && !initialPlanId ? 'owner_admin' : 'plans_payment'
   );
   const [inst, setInst] = useState<InstitutionConfig>(db.institution);
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
@@ -67,10 +69,10 @@ export const InstitutionCommercialView: React.FC<InstitutionCommercialViewProps>
   const [smsGateway, setSmsGateway] = useState<SmsGatewayStatus | null>(null);
 
   React.useEffect(() => {
-    if (mainAdminSession && mainAdminToken) {
+    if (mainAdminSession && mainAdminToken && !initialPlanId) {
       setSubTab('owner_admin');
     }
-  }, [mainAdminSession, mainAdminToken]);
+  }, [mainAdminSession, mainAdminToken, initialPlanId]);
 
   // Sync local form when db updates externally
   React.useEffect(() => {
@@ -83,8 +85,15 @@ export const InstitutionCommercialView: React.FC<InstitutionCommercialViewProps>
 
   // Buyer Checkout State
   const [selectedPlanId, setSelectedPlanId] = useState(
-    db.platform.plans[1]?.id || db.platform.plans[0]?.id || ''
+    initialPlanId || db.platform.plans[1]?.id || db.platform.plans[0]?.id || ''
   );
+
+  React.useEffect(() => {
+    if (initialPlanId) {
+      setSelectedPlanId(initialPlanId);
+      setSubTab('plans_payment');
+    }
+  }, [initialPlanId]);
   const enabledMethods = db.platform.paymentMethods.filter((m) => m.enabled);
   const [selectedMethodId, setSelectedMethodId] = useState<PaymentMethodConfig['id']>(
     enabledMethods[0]?.id || 'bkash'

@@ -3,10 +3,12 @@ import { Language } from '../types/result';
 export const TRANSLATIONS = {
   bn: {
     brand: 'স্টুডেন্ট রেজাল্ট',
+    navHome: 'হোম',
     navLookup: 'ফলাফল খুঁজুন',
-    navTeacher: 'শিক্ষক ও হেড প্যানেল',
+    navTeacher: 'শিক্ষক ও হেড',
     navAnalytics: 'মেধাতালিকা',
-    navBusiness: 'প্যাকেজ, পেমেন্ট ও অ্যাডমিন',
+    navBusiness: 'প্যাকেজ ও পেমেন্ট',
+    primaryLogin: 'লগইন পোর্টাল',
     primaryPrint: 'মার্কশিট প্রিন্ট',
     onlineMode: 'অনলাইন সিঙ্ক সক্রিয়',
     offlineMode: 'অফলাইন মোড (লোকাল ডাটাবেস)',
@@ -59,10 +61,12 @@ export const TRANSLATIONS = {
   },
   en: {
     brand: 'Student Result',
+    navHome: 'Home',
     navLookup: 'Result Lookup',
     navTeacher: 'Teachers & Head',
     navAnalytics: 'Merit List',
-    navBusiness: 'Plans, Pay & Admin',
+    navBusiness: 'Plans & Pay',
+    primaryLogin: 'Login Portal',
     primaryPrint: 'Print Sheet',
     onlineMode: 'Online Sync Active',
     offlineMode: 'Offline Mode (Local DB)',

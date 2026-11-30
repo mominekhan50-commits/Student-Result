@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Globe, Lock, LogIn, LogOut, Printer, RefreshCw, Wifi, WifiOff } from 'lucide-react';
+import {
+  Globe,
+  LayoutDashboard,
+  Lock,
+  LogIn,
+  LogOut,
+  Printer,
+  RefreshCw,
+  Wifi,
+  WifiOff,
+} from 'lucide-react';
 import { ClassAnalyticsView } from './components/ClassAnalyticsView';
 import { EntryGateView, GateStatusState } from './components/EntryGateView';
 import { InstitutionCommercialView } from './components/InstitutionCommercialView';
@@ -7,10 +17,11 @@ import { LoginDashboard } from './components/LoginDashboard';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { ResultLookupView } from './components/ResultLookupView';
 import { TeacherEntryView } from './components/TeacherEntryView';
+import { WebsiteHomeView } from './components/WebsiteHomeView';
 import { SEED_DATABASE } from './data/seedData';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { t } from './i18n/translations';
-import { AuthSessionUser, Language, ResultDatabase } from './types/result';
+import { AuthSessionUser, Language, ResultDatabase, UserRole } from './types/result';
 import {
   bootstrapDatabase,
   pushToServer,
@@ -18,12 +29,14 @@ import {
   setPendingSyncFlag,
 } from './utils/offlineDb';
 
-type ActiveTab = 'lookup' | 'teacher' | 'analytics' | 'business';
+type ActiveTab = 'home' | 'lookup' | 'teacher' | 'analytics' | 'business';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('bn');
-  const [activeTab, setActiveTab] = useState<ActiveTab>('lookup');
-  const [showLoginScreen, setShowLoginScreen] = useState(true);
+  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
+  const [showLoginScreen, setShowLoginScreen] = useState(false);
+  const [preferredLoginRole, setPreferredLoginRole] = useState<UserRole | undefined>(undefined);
+  const [preselectedPlanId, setPreselectedPlanId] = useState<string | undefined>(undefined);
   const [db, setDb] = useState<ResultDatabase>(SEED_DATABASE);
   const [isLoaded, setIsLoaded] = useState(false);
   const [pendingSync, setPendingSync] = useState(false);
@@ -135,6 +148,29 @@ export default function App() {
   const navigateTab = (tab: ActiveTab) => {
     setShowLoginScreen(false);
     setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openLogin = (role?: UserRole) => {
+    setPreferredLoginRole(role);
+    setShowLoginScreen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenLookup = (rollOrReg?: string) => {
+    if (rollOrReg) {
+      setJumpTarget((prev) => ({
+        roll: rollOrReg,
+        classId: prev.classId,
+        examId: prev.examId,
+      }));
+    }
+    navigateTab('lookup');
+  };
+
+  const handleSelectPlan = (planId: string) => {
+    setPreselectedPlanId(planId);
+    navigateTab('business');
   };
 
   const handleUpdateDb = async (nextDb: ResultDatabase) => {
@@ -189,8 +225,10 @@ export default function App() {
   const handlePrimaryAction = () => {
     if (!showLoginScreen && activeTab === 'lookup') {
       window.print();
+    } else if (sessionUser) {
+      navigateTab(sessionUser.role === 'main_admin' ? 'business' : 'teacher');
     } else {
-      navigateTab('lookup');
+      openLogin('school_admin');
     }
   };
 
@@ -225,58 +263,36 @@ export default function App() {
           {/* Zone 1: Single-element Brand Wordmark */}
           <button
             type="button"
-            onClick={() => setShowLoginScreen(true)}
+            onClick={() => navigateTab('home')}
             className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
             {dict.brand}
           </button>
 
-          {/* Zone 2: 4 Clean Single-Line Nav Links */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
-            <button
-              type="button"
-              onClick={() => navigateTab('lookup')}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                !showLoginScreen && activeTab === 'lookup'
-                  ? 'border-emerald-700 text-slate-900 font-semibold'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {dict.navLookup}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTab('teacher')}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                !showLoginScreen && activeTab === 'teacher'
-                  ? 'border-emerald-700 text-slate-900 font-semibold'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {dict.navTeacher}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTab('analytics')}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                !showLoginScreen && activeTab === 'analytics'
-                  ? 'border-emerald-700 text-slate-900 font-semibold'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {dict.navAnalytics}
-            </button>
-            <button
-              type="button"
-              onClick={() => navigateTab('business')}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                !showLoginScreen && activeTab === 'business'
-                  ? 'border-emerald-700 text-slate-900 font-semibold'
-                  : 'border-transparent text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {dict.navBusiness}
-            </button>
+          {/* Zone 2: 5 Clean Single-Line Nav Links */}
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+            {(
+              [
+                ['home', dict.navHome],
+                ['lookup', dict.navLookup],
+                ['teacher', dict.navTeacher],
+                ['analytics', dict.navAnalytics],
+                ['business', dict.navBusiness],
+              ] as const
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => navigateTab(key)}
+                className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  !showLoginScreen && activeTab === key
+                    ? 'border-emerald-700 text-slate-900 font-semibold'
+                    : 'border-transparent text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </nav>
 
           {/* Zone 3: 1 Primary Action */}
@@ -286,8 +302,22 @@ export default function App() {
               onClick={handlePrimaryAction}
               className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5" />
-              {dict.primaryPrint}
+              {!showLoginScreen && activeTab === 'lookup' ? (
+                <>
+                  <Printer className="w-3.5 h-3.5" />
+                  {dict.primaryPrint}
+                </>
+              ) : sessionUser ? (
+                <>
+                  <LayoutDashboard className="w-3.5 h-3.5" />
+                  {isBn ? 'ড্যাশবোর্ড' : 'Dashboard'}
+                </>
+              ) : (
+                <>
+                  <LogIn className="w-3.5 h-3.5" />
+                  {dict.primaryLogin}
+                </>
+              )}
             </button>
           </div>
         </div>
@@ -296,6 +326,7 @@ export default function App() {
         <div className="md:hidden border-t border-slate-100 px-4 py-2 flex items-center gap-2 overflow-x-auto">
           {(
             [
+              ['home', dict.navHome],
               ['lookup', dict.navLookup],
               ['teacher', dict.navTeacher],
               ['analytics', dict.navAnalytics],
@@ -393,7 +424,7 @@ export default function App() {
               !showLoginScreen && (
                 <button
                   type="button"
-                  onClick={() => setShowLoginScreen(true)}
+                  onClick={() => openLogin('school_admin')}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-700 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800 hover:bg-emerald-100 cursor-pointer whitespace-nowrap"
                 >
                   <LogIn className="w-3.5 h-3.5" />
@@ -451,12 +482,25 @@ export default function App() {
           <LoginDashboard
             db={db}
             lang={lang}
+            initialRole={preferredLoginRole}
             onAuthenticated={handleAuthenticated}
             onOpenLookup={() => navigateTab('lookup')}
             onOpenPlans={() => navigateTab('business')}
+            onBackHome={() => navigateTab('home')}
           />
         ) : (
           <>
+            {activeTab === 'home' && (
+              <WebsiteHomeView
+                db={db}
+                lang={lang}
+                onOpenLookup={handleOpenLookup}
+                onOpenAnalytics={() => navigateTab('analytics')}
+                onOpenLogin={openLogin}
+                onSelectPlan={handleSelectPlan}
+                onOpenPlans={() => navigateTab('business')}
+              />
+            )}
             {activeTab === 'lookup' && (
               <ResultLookupView
                 db={db}
@@ -492,6 +536,7 @@ export default function App() {
               <InstitutionCommercialView
                 db={db}
                 lang={lang}
+                initialPlanId={preselectedPlanId}
                 mainAdminSession={sessionUser?.role === 'main_admin' ? sessionUser : null}
                 mainAdminToken={sessionUser?.role === 'main_admin' ? authToken : null}
                 onMainAdminAuth={handleAuthenticated}
@@ -503,19 +548,71 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Editorial Footer */}
-      <footer className="no-print border-t border-slate-200 bg-white py-5 text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <div>
-            {dict.brand} ·{' '}
-            {isBn
-              ? 'স্কুল ও কলেজের জন্য স্বয়ংক্রিয় ফলাফল, অটো-গ্রেডিং ও বিশ্লেষণ প্ল্যাটফর্ম'
-              : 'Automated Result, Grading & Comparative Analytics Platform'}
+      {/* Clean Editorial Website Footer */}
+      <footer className="no-print border-t border-slate-200 bg-white py-8 text-xs text-slate-600">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          <div className="md:col-span-5 space-y-2">
+            <div className="text-sm font-bold text-slate-900">
+              {db.institution.isCustomized
+                ? isBn
+                  ? db.institution.nameBn
+                  : db.institution.nameEn
+                : dict.brand}
+            </div>
+            <p className="text-xs text-slate-500 leading-relaxed max-w-md">
+              {isBn
+                ? 'শিক্ষা প্রতিষ্ঠানের জন্য স্বয়ংক্রিয় রেজাল্ট প্রকাশ, A4 মার্কশিট প্রিন্ট, বিষয়ভিত্তিক শিক্ষক প্যানেল, মেধাতালিকা এবং পেইড প্যাকেজ ওয়েবসাইট।'
+                : 'Academic result publication, A4 marksheet printing, subject-teacher workflow, merit analytics, and school licensing platform.'}
+            </p>
           </div>
-          <div>
-            {isBn
-              ? 'অফলাইন PWA + অনলাইন সিঙ্ক সমর্থিত'
-              : 'Offline PWA + Online Sync Enabled'}
+
+          <div className="md:col-span-4 flex flex-wrap gap-x-6 gap-y-2 font-medium text-slate-700">
+            <button
+              type="button"
+              onClick={() => navigateTab('home')}
+              className="hover:text-emerald-700 cursor-pointer"
+            >
+              {dict.navHome}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTab('lookup')}
+              className="hover:text-emerald-700 cursor-pointer"
+            >
+              {dict.navLookup}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTab('analytics')}
+              className="hover:text-emerald-700 cursor-pointer"
+            >
+              {dict.navAnalytics}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTab('business')}
+              className="hover:text-emerald-700 cursor-pointer"
+            >
+              {dict.navBusiness}
+            </button>
+            <button
+              type="button"
+              onClick={() => openLogin('school_admin')}
+              className="hover:text-emerald-700 cursor-pointer"
+            >
+              {dict.primaryLogin}
+            </button>
+          </div>
+
+          <div className="md:col-span-3 md:text-right space-y-1 text-slate-500">
+            <div className="font-mono tabular-nums text-slate-700">
+              {isBn ? 'সাপোর্ট:' : 'Support:'} {db.platform.supportPhone}
+            </div>
+            <div>
+              {isBn
+                ? 'অফলাইন PWA + Python লোকাল সার্ভার সমর্থিত'
+                : 'Offline PWA + Python Server Ready'}
+            </div>
           </div>
         </div>
       </footer>

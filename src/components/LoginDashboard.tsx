@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpenCheck,
   CreditCard,
@@ -15,20 +16,30 @@ import { RoleAuthPanel } from './RoleAuthPanel';
 interface LoginDashboardProps {
   db: ResultDatabase;
   lang: Language;
+  initialRole?: UserRole;
   onAuthenticated: (token: string, user: AuthSessionUser) => void;
   onOpenLookup: () => void;
   onOpenPlans: () => void;
+  onBackHome?: () => void;
 }
 
 export const LoginDashboard: React.FC<LoginDashboardProps> = ({
   db,
   lang,
+  initialRole,
   onAuthenticated,
   onOpenLookup,
   onOpenPlans,
+  onBackHome,
 }) => {
   const isBn = lang === 'bn';
-  const [activeRole, setActiveRole] = useState<UserRole>('school_admin');
+  const [activeRole, setActiveRole] = useState<UserRole>(initialRole || 'school_admin');
+
+  useEffect(() => {
+    if (initialRole) {
+      setActiveRole(initialRole);
+    }
+  }, [initialRole]);
 
   const roleCards: Array<{
     role: UserRole;
@@ -72,6 +83,16 @@ export const LoginDashboard: React.FC<LoginDashboardProps> = ({
       <section className="rounded-xl border border-slate-200 bg-slate-900 text-white p-6 sm:p-8">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
+            {onBackHome && (
+              <button
+                type="button"
+                onClick={onBackHome}
+                className="mb-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                {isBn ? 'ওয়েবসাইট হোম পেজে ফিরুন' : 'Back to Website Home'}
+              </button>
+            )}
             <div className="text-xs font-medium text-emerald-300">
               {db.institution.isCustomized
                 ? `${isBn ? db.institution.nameBn : db.institution.nameEn} · ${isBn ? 'ইআইআইএন' : 'EIIN'}: ${db.institution.eiin}`
